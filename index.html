@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <!--
-  Ziqi Yu 个人主页：从 https://ziqiyu.canproj.org 线上页面整理出的独立 HTML 文件。
-  - 用任何文本编辑器（VS Code 等）直接修改文字即可；双击本文件就能在浏览器里预览。
-  - CV 链接指向同一文件夹下的 Ziqi_Yu_CV.pdf，请把 CV 文件放在本文件旁边。
+  Ziqi Yu 个人主页（GitHub Pages 仓库：yzqlll0721/yzqlll0721.github.io）
+  - 修改方法：在 GitHub 上打开 index.html，点铅笔图标编辑，再点 Commit changes，大约一分钟后网站自动更新。
+  - CV 链接指向同一文件夹下的 Ziqi_Yu_CV.pdf；更新 CV 时上传一个同名文件覆盖即可。
 -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ziqi Yu — Personal Website</title>
-  <meta name="description" content="Ziqi Yu studies computational social choice, responsible AI, and fair clustering.">
+  <title>Ziqi Yu — PhD Student, University of Toronto</title>
+  <meta name="description" content="Ziqi Yu is a PhD student in Computer Science at the University of Toronto working on computational social choice, algorithmic fairness, and viewpoint-diverse retrieval and evaluation for LLMs.">
   <!-- 网站的正式网址。以后如果换域名，这里也要一起改 -->
   <link rel="canonical" href="https://ziqiyu.canproj.org/">
   <style>
-    /* ---------- 基础重置（原网站用的 Tailwind 预设样式，只保留用得到的部分）---------- */
+    /* ---------- 基础重置 ---------- */
     @layer base {
       *, ::before, ::after { box-sizing: border-box; border: 0 solid; margin: 0; padding: 0; }
       html { line-height: 1.5; -webkit-text-size-adjust: 100%; tab-size: 4; }
@@ -25,7 +25,7 @@
       img, video { max-width: 100%; height: auto; }
     }
 
-    /* ---------- 网站样式（与原网站一致）---------- */
+    /* ---------- 网站样式 ---------- */
     :root { --text: #242424; --muted: #666; --link: #1b5da8; --rule: #ddd; --background: #fff; }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -45,14 +45,14 @@
     h1 { font-size: 1.65rem; }
     h2 { font-size: 1.45rem; }
     p { margin: 0 0 12px; }
-    .intro { border-top: 0; display: grid; grid-template-columns: 180px 1fr; align-items: start; gap: 30px; padding-top: 36px; }
-    .photo-placeholder { color: #888; background: #f3f3f3; border: 1px solid #cfcfcf; display: grid; place-items: center; width: 180px; height: 220px; font-size: 0.86rem; }
+    .intro { border-top: 0; padding-top: 36px; }
+    /* 加上照片后，About 会自动变成左图右文的两栏 */
+    .intro:has(> .photo) { display: grid; grid-template-columns: 180px 1fr; align-items: start; gap: 30px; }
     .photo { width: 180px; height: 220px; object-fit: cover; }
     .profile-links { margin-top: 16px; }
     .profile-links span { color: #999; margin: 0 7px; }
-    .section-note, .paper-note, .placeholder-note { color: var(--muted); font-size: 0.9rem; }
-    .interest-list { margin: 0; padding-left: 22px; }
-    .interest-list li { margin-bottom: 7px; }
+    .section-note { color: var(--muted); font-size: 0.9rem; }
+    .alpha { color: var(--muted); }
     .publication-list { margin: 20px 0 0; padding-left: 24px; }
     .publication-list li { margin-bottom: 24px; padding-left: 5px; }
     .publication-list p { margin: 1px 0; }
@@ -60,18 +60,25 @@
     .publication-year { display: inline-block; min-width: 48px; color: var(--muted); font-size: 0.88rem; font-weight: 400; }
     .paper-links { font-size: 0.9rem; margin-top: 4px !important; }
     .paper-links a + a { margin-left: 8px; }
+    .project-group { color: #222; font-family: Georgia, "Times New Roman", serif; font-size: 1.1rem; font-weight: 600; margin: 22px 0 0; }
+    .project-group + .project-list { margin-top: 10px; }
+    .project-list { margin: 20px 0 0; padding-left: 29px; }
+    .project-list li { margin-bottom: 20px; }
+    .project-list p { margin: 1px 0; }
+    .project-title { font-weight: 700; }
+    .project-status { color: var(--muted); font-size: 0.85rem; font-style: italic; font-weight: 400; margin-left: 8px; }
     footer { border-top: 1px solid var(--rule); color: #777; padding: 18px 0 36px; font-size: 0.8rem; }
     footer p { margin: 0; }
     @media (max-width: 700px) {
       .site-header { flex-direction: column; align-items: flex-start; gap: 14px; }
       nav { justify-content: flex-start; }
-      .intro { grid-template-columns: 130px 1fr; gap: 20px; }
-      .photo-placeholder, .photo { width: 130px; height: 160px; }
+      .intro:has(> .photo) { grid-template-columns: 130px 1fr; gap: 20px; }
+      .photo { width: 130px; height: 160px; }
     }
     @media (max-width: 520px) {
       .page-shell { width: min(100% - 28px, 940px); }
-      .intro { display: block; }
-      .photo-placeholder, .photo { width: 140px; height: 170px; margin: 0 0 22px; }
+      .intro:has(> .photo) { display: block; }
+      .photo { width: 140px; height: 170px; margin: 0 0 22px; }
     }
   </style>
 </head>
@@ -94,68 +101,85 @@
     <main id="top">
       <!-- ===================== About ===================== -->
       <section class="intro" id="about">
-        <!-- 换成真实照片：把照片（例如 photo.jpg）放进同一个文件夹，
-             再把下面这一行 div 换成：<img class="photo" src="photo.jpg" alt="Ziqi Yu"> -->
-        <div class="photo-placeholder" role="img" aria-label="Placeholder for your portrait"><span>Photo</span></div>
+        <!-- 加照片：把照片（例如 photo.jpg）上传到仓库，再把下一行两端的注释标记删掉、只留下 img 标签，页面会自动变成左图右文 -->
+        <!-- <img class="photo" src="photo.jpg" alt="Ziqi Yu"> -->
         <div class="intro-text">
           <h1>About Me</h1>
-          <p>I am a PhD student in Computer Science at the University of Toronto. My research lies at the intersection of <strong>computational social choice</strong>, <strong>algorithmic fairness</strong>, and <strong>AI alignment</strong>.</p>
-          <p>I study how groups with different preferences can make collective decisions efficiently and fairly. My current work focuses on voting rules, preference elicitation, fair clustering, and the preservation of minority viewpoints in learning systems.</p>
-          <p class="profile-links"><a href="mailto:yuziqi53@gmail.com">Email</a><span>·</span><a href="Ziqi_Yu_CV.pdf" target="_blank" rel="noreferrer">CV</a><span>·</span><a href="https://scholar.google.com/citations?user=P6ZWD8QAAAAJ&amp;hl=zh-CN" target="_blank" rel="noreferrer">Google Scholar</a><span>·</span><a href="https://github.com/yzqlll0721" target="_blank" rel="noreferrer">GitHub</a></p>
+          <p>I am a PhD student in Computer Science at the University of Toronto, advised by <a href="https://www.cs.toronto.edu/~nisarg/" target="_blank" rel="noreferrer">Prof. Nisarg Shah</a>. My research interests are <strong>computational social choice</strong>, <strong>algorithmic fairness</strong>, and <strong>viewpoint-diverse retrieval and evaluation for LLMs</strong>.</p>
+          <p>I study how groups with different preferences can make collective decisions efficiently and fairly, and how AI systems can reflect the range of viewpoints in a population. My work spans preference elicitation, voting and deliberation, fair division, proportionally fair clustering, and evidence selection for retrieval-augmented generation.</p>
+          <p>Before coming to Toronto, I received my B.S. in Mathematics from Shanghai Jiao Tong University in 2024.</p>
+          <p class="profile-links"><a href="mailto:yuziqi53@gmail.com">Email</a><span>·</span><a href="Ziqi_Yu_CV.pdf" target="_blank" rel="noreferrer">CV</a><span>·</span><a href="https://scholar.google.com/citations?user=P6ZWD8QAAAAJ&amp;hl=en" target="_blank" rel="noreferrer">Google Scholar</a><span>·</span><a href="https://github.com/yzqlll0721" target="_blank" rel="noreferrer">GitHub</a></p>
         </div>
       </section>
 
       <!-- ===================== Publications ===================== -->
       <section id="publications">
         <h2>Publications</h2>
-        <p class="section-note">Publications are listed in reverse chronological order. See my <a href="Ziqi_Yu_CV.pdf" target="_blank" rel="noreferrer">CV</a> for additional details.</p>
-        <!-- 新增论文：复制一整段 <li>…</li>，放到列表最上面再改内容 -->
+        <p class="section-note">In reverse chronological order. (α) indicates that authors are listed in alphabetical order, the convention in theoretical computer science.</p>
+        <!-- 新增论文：复制一整段 <li>…</li>，放到列表最上面再改内容；作者按字母序排列的，在作者名后面加上 <span class="alpha">(α)</span> -->
         <ol class="publication-list">
           <li>
             <p class="paper-title"><span class="publication-year">2026</span>The Art of Calling the Winner by Asking Just Enough Questions</p>
-            <p>Nisarg Shah and <strong>Ziqi Yu</strong></p>
-            <p><em>Conference on Uncertainty in Artificial Intelligence (UAI 2026), Oral Presentation.</em></p>
+            <p>Nisarg Shah and <strong>Ziqi Yu</strong> <span class="alpha">(α)</span></p>
+            <p><em>Conference on Uncertainty in Artificial Intelligence (UAI 2026)</em>. Oral presentation.</p>
+            <p class="paper-links"><a href="https://proceedings.mlr.press/v337/shah26a.html" target="_blank" rel="noreferrer">[PMLR]</a></p>
           </li>
           <li>
             <p class="paper-title"><span class="publication-year">2026</span>Fair Division with Prioritized Agents</p>
-            <p>Xiaolin Bu, Zihao Li, Shengxin Liu, Jiaxin Song, Biaoshuai Tao, and <strong>Ziqi Yu</strong></p>
-            <p><em>Information and Computation, 2026.</em></p>
-            <p class="paper-links"><a href="https://www.sciencedirect.com/science/article/abs/pii/S0890540126000052" target="_blank" rel="noreferrer">[official publication]</a></p>
+            <p>Xiaolin Bu, Zihao Li, Shengxin Liu, Jiaxin Song, Biaoshuai Tao, and <strong>Ziqi Yu</strong> <span class="alpha">(α)</span></p>
+            <p><em>Information and Computation</em>, 309:105407, 2026.</p>
+            <p class="paper-links"><a href="https://doi.org/10.1016/j.ic.2026.105407" target="_blank" rel="noreferrer">[DOI]</a></p>
           </li>
           <li>
             <p class="paper-title"><span class="publication-year">2025</span>Unifying Proportional Fairness in Centroid and Non-Centroid Clustering</p>
-            <p>Benjamin Cookson, Nisarg Shah, and <strong>Ziqi Yu</strong></p>
-            <p><em>Advances in Neural Information Processing Systems (NeurIPS 2025), Spotlight Poster.</em></p>
-            <p class="paper-links"><a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/32b640528f5b67975562210f00c131ed-Abstract-Conference.html" target="_blank" rel="noreferrer">[official publication]</a></p>
+            <p>Benjamin Cookson, Nisarg Shah, and <strong>Ziqi Yu</strong> <span class="alpha">(α)</span></p>
+            <p><em>Advances in Neural Information Processing Systems (NeurIPS 2025)</em>. Spotlight.</p>
+            <p class="paper-links"><a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/32b640528f5b67975562210f00c131ed-Abstract-Conference.html" target="_blank" rel="noreferrer">[Proceedings]</a></p>
+          </li>
+          <li>
+            <!-- 这篇在 PMLR 上的官方作者顺序不是字母序（Yu 为第一作者），所以不标 (α) -->
+            <p class="paper-title"><span class="publication-year">2025</span>How Likely Are Two Voting Rules Different?</p>
+            <p><strong>Ziqi Yu</strong>, Lirong Xia, Qishen Han, and Chengkai Zhang</p>
+            <p><em>Conference on Uncertainty in Artificial Intelligence (UAI 2025)</em>.</p>
+            <p class="paper-links"><a href="https://proceedings.mlr.press/v286/yu25a.html" target="_blank" rel="noreferrer">[PMLR]</a></p>
           </li>
           <li>
             <p class="paper-title"><span class="publication-year">2025</span>On the Existence of EFX (and Pareto-Optimal) Allocations for Binary Chores</p>
-            <p>Biaoshuai Tao, Xiaowei Wu, <strong>Ziqi Yu</strong>, and Shengwei Zhou</p>
-            <p><em>Theoretical Computer Science, 1042:115248, 2025.</em></p>
-            <p class="paper-links"><a href="https://www.sciencedirect.com/science/article/pii/S0304397525001860" target="_blank" rel="noreferrer">[official publication]</a></p>
-          </li>
-          <li>
-            <p class="paper-title"><span class="publication-year">2025</span>How Likely Are Two Voting Rules Different?</p>
-            <p><strong>Ziqi Yu</strong>, Lirong Xia, Qishen Han, and Chengkai Zhang</p>
-            <p><em>The 41st Conference on Uncertainty in Artificial Intelligence (UAI 2025).</em></p>
-            <p class="paper-links"><a href="https://proceedings.mlr.press/v286/yu25a.html" target="_blank" rel="noreferrer">[official publication]</a></p>
+            <p>Biaoshuai Tao, Xiaowei Wu, <strong>Ziqi Yu</strong>, and Shengwei Zhou <span class="alpha">(α)</span></p>
+            <p><em>Theoretical Computer Science</em>, 1042:115248, 2025.</p>
+            <p class="paper-links"><a href="https://doi.org/10.1016/j.tcs.2025.115248" target="_blank" rel="noreferrer">[DOI]</a><a href="https://arxiv.org/abs/2308.12177" target="_blank" rel="noreferrer">[arXiv]</a></p>
           </li>
           <li>
             <p class="paper-title"><span class="publication-year">2023</span>EFX Allocations Exist for Binary Valuations</p>
-            <p>Xiaolin Bu, Jiaxin Song, and <strong>Ziqi Yu</strong></p>
-            <p><em>International Workshop on Frontiers in Algorithmics (FAW 2023), pp. 252-262.</em></p>
-            <p class="paper-links"><a href="https://link.springer.com/chapter/10.1007/978-3-031-39344-0_19" target="_blank" rel="noreferrer">[official publication]</a></p>
+            <p>Xiaolin Bu, Jiaxin Song, and <strong>Ziqi Yu</strong> <span class="alpha">(α)</span></p>
+            <p><em>Frontiers of Algorithmics (IJTCS-FAW 2023)</em>, LNCS 13933, pp. 252–262.</p>
+            <p class="paper-links"><a href="https://doi.org/10.1007/978-3-031-39344-0_19" target="_blank" rel="noreferrer">[DOI]</a><a href="https://arxiv.org/abs/2308.05503" target="_blank" rel="noreferrer">[arXiv]</a></p>
           </li>
         </ol>
       </section>
 
-      <!-- ===================== Research ===================== -->
+      <!-- ===================== Research in Progress ===================== -->
       <section id="research">
-        <h2>Research Interests</h2>
-        <ul class="interest-list">
-          <li><strong>Computational Social Choice:</strong> voting rules, smoothed analysis, preference elicitation, and committee selection.</li>
-          <li><strong>Fair Clustering:</strong> group representation, core fairness, and approximation algorithms.</li>
-          <li><strong>Pluralistic AI:</strong> heterogeneous preferences, alignment-data selection, and minority-opinion preservation.</li>
+        <h2>Research in Progress</h2>
+        <!-- 项目按主题分成三组，每组一个 <h3> 小标题加一个 <ul> 列表。不想公开某个项目：删掉对应的一整段 <li>…</li>；整组都删掉时，连同它的 <h3> 一起删 -->
+        <h3 class="project-group">Collective Decisions and Fairness</h3>
+        <ul class="project-list">
+          <li>
+            <p class="project-title">Designing Deliberation for Noisy Voters<span class="project-status">in progress</span></p>
+            <p>Discussing in small groups reduces each voter's noise but makes their votes correlated, which can make majority vote less accurate. We study how an organizer should form deliberation groups so that the vote recovers the winner that voters would pick without noise, including worst-case guarantees for protocols in which voters deliberate in groups of three.</p>
+          </li>
+          <li>
+            <p class="project-title">Proportional Fairness in Clustering over Measurable Metric Spaces<span class="project-status">in progress</span></p>
+            <p>Core-stable clustering when the population is a probability distribution rather than a finite set of points, so that no large cohesive group is underrepresented.</p>
+          </li>
+        </ul>
+
+        <h3 class="project-group">Viewpoint Diversity in LLM Systems</h3>
+        <ul class="project-list">
+          <li>
+            <p class="project-title">Learning Marginal Viewpoint Utility for Budget-Constrained Evidence Selection<span class="project-status">in preparation</span></p>
+            <p>An evidence ranker for retrieval-augmented generation (RAG) that learns how much each passage adds to the range of viewpoints already selected under a fixed token budget, without needing viewpoint labels at inference time. Evaluated on WVS, Perspectrum, ArgKP, and ESS10 against relevance ranking and maximal marginal relevance (MMR).</p>
+          </li>
         </ul>
       </section>
 
@@ -164,13 +188,11 @@
         <h2>Contact</h2>
         <p>Department of Computer Science<br>University of Toronto<br>Email: <a href="mailto:yuziqi53@gmail.com">yuziqi53@gmail.com</a></p>
         <p><a href="Ziqi_Yu_CV.pdf" target="_blank" rel="noreferrer">Curriculum Vitae (PDF)</a></p>
-        <!-- 换上真实照片后，删掉下面这一行 -->
-        <p class="placeholder-note">The profile photo is still a placeholder.</p>
       </section>
     </main>
 
     <footer>
-      <p>© 2026 Ziqi Yu · Last updated August 2026</p>
+      <p>© 2026 Ziqi Yu · Last updated December 2026</p>
     </footer>
   </div>
 </body>
